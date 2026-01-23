@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Icon.png">
+    <title>BusNaka - Votre guide Taxi-be intelligent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="pb-24 md:pb-10">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-md border-b border-white/40">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="img/Logo-BusNaka.png" alt="BusNaka Logo" class="h-12 w-auto object-contain">
+            </div>
+
+            <!-- Bouton Info en haut à droite -->
+            <button onclick="openInfoModal()"
+                class="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl hover:bg-white transition-all shadow-sm">
+                <i class="fas fa-info-circle text-slate-600"></i>
+                <span class="text-sm font-bold text-slate-700">Info</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pt-8 pb-24 md:pb-10">
+
+        <!-- SECTION RECHERCHE -->
+        <section id="tab-search">
+            <div id="layout-wrapper" class="layout-container max-w-xl mx-auto">
+
+                <!-- Colonne Gauche (Header + Formulaire) -->
+                <div id="search-form-side" class="w-full">
+                    <header class="mb-2 text-center transition-all" id="search-header">
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-1 tracking-tight">Où allez-vous
+                            ?</h2>
+                        <p class="text-slate-500 font-medium">Trouvez le meilleur itinéraire pour vous.</p>
+                    </header>
+
+                    <div class="glass-card rounded-[2.5rem] p-5 space-y-3">
+                        <!-- Départ -->
+                        <div class="space-y-2 relative">
+                            <label
+                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Départ</label>
+                            <div
+                                class="flex items-center bg-slate-100/40 border border-slate-200/50 rounded-2xl p-3 transition-all focus-within:ring-2 ring-mada-red/20 focus-within:bg-white">
+                                <div
+                                    class="w-8 h-8 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white shadow-lg shadow-green-100">
+                                    <i class="fas fa-location-arrow text-xs"></i>
+                                </div>
+                                <input type="text" id="start-point" placeholder="Exemple: Itaosy"
+                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-700 placeholder:text-slate-300">
+                            </div>
+                            <div id="start-suggestions" class="autocomplete-list"></div>
+                        </div>
+
+                        <!-- Swap -->
+                        <div class="flex justify-center -my-5 relative z-10">
+                            <button onclick="swapLocations()"
+                                class="bg-white border border-slate-100 shadow-xl w-10 h-10 rounded-2xl flex items-center justify-center text-mada-red hover:rotate-180 transition-all duration-500 btn-press">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+
+                        <!-- Arrivée -->
+                        <div class="space-y-2 relative">
+                            <label
+                                class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Destination</label>
+                            <div
+                                class="flex items-center bg-slate-100/40 border border-slate-200/50 rounded-2xl p-3 transition-all focus-within:ring-2 ring-mada-red/20 focus-within:bg-white">
+                                <div
+                                    class="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white shadow-lg shadow-red-100">
+                                    <i class="fas fa-flag text-xs"></i>
+                                </div>
+                                <input type="text" id="end-point" placeholder="Exemple: Analakely"
+                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-700 placeholder:text-slate-300">
+                            </div>
+                            <div id="end-suggestions" class="autocomplete-list"></div>
+                        </div>
+
+                        <button onclick="findTrip()"
+                            class="w-full btn-gradient text-white font-black py-3 rounded-2xl shadow-xl shadow-red-100 flex items-center justify-center gap-3 btn-press mt-2">
+                            <i class="fas fa-search-location"></i>
+                            Trouver Taxi-be
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite (Résultats) -->
+                <div id="results-side" class="hidden w-full mt-10 md:mt-0 animate-up">
+                    <div
+                        class="flex items-center justify-between mb-6 sticky top-24 bg-transparent backdrop-blur-sm py-2">
+                        <h3 class="text-xl font-extrabold text-slate-800">Résultats</h3>
+                        <button onclick="resetSearch()"
+                            class="px-4 py-2 rounded-xl bg-white/50 text-[10px] font-black text-slate-400 hover:text-mada-red uppercase tracking-widest border border-white transition-all">Effacer</button>
+                    </div>
+                    <div id="results-container" class="grid gap-3 max-h-[55vh] overflow-y-auto pr-2 pb-10">
+                        <!-- Injection JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION : LES LIGNES -->
+        <section id="tab-lines" class="hidden max-w-4xl mx-auto animate-up">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Toutes les lignes</h2>
+                    <p class="text-slate-500 font-medium italic">Liste disponible sur BusNaka</p>
+                </div>
+                <div class="bg-white px-5 py-3 rounded-2xl border border-white shadow-sm flex items-center gap-2">
+                    <span class="text-xl font-black text-mada-red" id="bus-count-val">0</span>
+                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Bus</span>
+                </div>
+            </div>
+            <div id="lines-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- SECTION : ADMIN -->
+        <section id="tab-admin" class="hidden max-w-2xl mx-auto animate-up">
+            <!-- Header avec gradient -->
+            <header class="mb-12 text-center relative">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-red-50 via-green-50 to-blue-50 rounded-3xl opacity-40 blur-3xl">
+                </div>
+                <div class="relative">
+                    <div
+                        class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-3xl shadow-2xl shadow-red-200 mb-6 transform hover:scale-105 transition-transform">
+                        <i class="fas fa-plus-circle text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-3">Ajouter une ligne</h2>
+                    <p class="text-slate-500 font-medium text-lg mb-4">Enrichissez la base de données</p>
+
+                    <!-- Info box -->
+                    <div
+                        class="inline-flex items-center gap-3 bg-blue-50/80 border border-blue-100 px-6 py-3 rounded-2xl backdrop-blur-sm">
+                        <div class="w-8 h-8 bg-blue-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-magic text-white text-sm"></i>
+                        </div>
+                        <p class="text-sm font-bold text-blue-700">Génération automatique du retour si non renseigné</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="glass-card rounded-[2.5rem] p-8 md:p-10 space-y-6 shadow-2xl">
+                <!-- Numéro de ligne -->
+                <div class="space-y-2">
+                    <label
+                        class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                        <i class="fas fa-hashtag text-red-500"></i>
+                        Numéro de ligne
+                        <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white shadow-lg group-focus-within:scale-110 transition-transform">
+                                <i class="fas fa-bus text-sm"></i>
+                            </div>
+                        </div>
+                        <input type="text" id="bus-num" placeholder="Numéro de la ligne"
+                            class="w-full bg-white/60 border-2 border-slate-200/80 pl-20 pr-6 py-5 rounded-2xl focus:border-red-400 focus:bg-white outline-none font-bold transition-all shadow-sm hover:shadow-md">
+                    </div>
+                </div>
+
+                <!-- Coopérative -->
+                <div class="space-y-2">
+                    <label
+                        class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                        <i class="fas fa-handshake text-green-500"></i>
+                        Coopérative
+                        <span class="text-xs font-normal text-slate-300 ml-1">(optionnel)</span>
+                    </label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white shadow-lg group-focus-within:scale-110 transition-transform">
+                                <i class="fas fa-building text-sm"></i>
+                            </div>
+                        </div>
+                        <input type="text" id="bus-coop" placeholder="Nom de la coopérative"
+                            class="w-full bg-white/60 border-2 border-slate-200/80 pl-20 pr-6 py-5 rounded-2xl focus:border-green-400 focus:bg-white outline-none font-bold transition-all shadow-sm hover:shadow-md">
+                    </div>
+                </div>
+
+                <!-- Séparateur visuel -->
+                <div class="flex items-center gap-4 my-8">
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                    <div class="text-xs font-black uppercase tracking-widest text-slate-300">Couleurs</div>
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                </div>
+
+                <!-- Couleurs du bus -->
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Couleur Haute -->
+                        <div class="space-y-2">
+                            <label
+                                class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                                <i class="fas fa-paint-brush text-orange-500"></i>
+                                Couleur Haute
+                            </label>
+                            <div class="relative group">
+                                <input type="color" id="bus-color-top" value="#FFFFFF" onchange="updateBusPreview()"
+                                    class="w-full h-16 border-2 border-slate-200/80 rounded-2xl focus:border-orange-400 outline-none cursor-pointer transition-all shadow-sm hover:shadow-md">
+                            </div>
+                        </div>
+
+                        <!-- Couleur Basse -->
+                        <div class="space-y-2">
+                            <label
+                                class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                                <i class="fas fa-fill-drip text-teal-500"></i>
+                                Couleur Basse
+                            </label>
+                            <div class="relative group">
+                                <input type="color" id="bus-color-bottom" value="#0000FF" onchange="updateBusPreview()"
+                                    class="w-full h-16 border-2 border-slate-200/80 rounded-2xl focus:border-teal-400 outline-none cursor-pointer transition-all shadow-sm hover:shadow-md">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Option Bande Centrale -->
+                    <div class="bg-slate-50/50 border-2 border-dashed border-slate-200 p-4 rounded-2xl">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <div class="relative inline-flex items-center">
+                                    <input type="checkbox" id="has-middle-color" class="sr-only peer"
+                                        onchange="updateBusPreview()">
+                                    <div
+                                        class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500">
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-xs font-black uppercase tracking-widest text-slate-500 group-hover:text-indigo-600 transition-colors">
+                                    Ajouter une bande centrale
+                                </span>
+                            </label>
+                            <input type="color" id="bus-color-middle" value="#FF0000" onchange="updateBusPreview()"
+                                disabled
+                                class="w-12 h-12 border-2 border-slate-200 rounded-xl cursor-not-allowed opacity-30 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prévisualisation du Bus -->
+                <div
+                    class="bg-gradient-to-br from-slate-50 to-slate-100/50 border-2 border-slate-200/50 p-6 rounded-2xl">
+                    <p class="text-xs font-black uppercase tracking-widest text-slate-400 mb-4 text-center">
+                        <i class="fas fa-eye mr-2"></i>Aperçu
+                    </p>
+                    <div class="flex justify-center">
+                        <div id="bus-preview" class="w-24 h-24 rounded-2xl shadow-xl transition-all duration-300"
+                            style="background: linear-gradient(to bottom, #FF5733 0%, #FF5733 50%, #FFC300 50%, #FFC300 100%);">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i class="fas fa-bus text-white text-3xl drop-shadow-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Séparateur visuel -->
+                <div class="flex items-center gap-4 my-8">
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                    <div class="text-xs font-black uppercase tracking-widest text-slate-300">Itinéraires</div>
+                    <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+                </div>
+
+                <!-- Itinéraire Aller -->
+                <div class="space-y-2">
+                    <label
+                        class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                        <i class="fas fa-arrow-right text-blue-500"></i>
+                        Itinéraire Aller
+                        <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute top-5 left-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                                <i class="fas fa-route text-sm"></i>
+                            </div>
+                        </div>
+                        <textarea id="bus-route-forth" placeholder="Arrêt A; Arrêt B; Arrêt C; Arrêt D..."
+                            class="w-full bg-white/60 border-2 border-slate-200/80 pl-20 pr-6 py-5 rounded-2xl focus:border-blue-400 focus:bg-white outline-none font-bold transition-all h-36 resize-none shadow-sm hover:shadow-md"></textarea>
+                    </div>
+                    <p class="text-xs text-slate-400 ml-2 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-blue-400"></i>
+                        Séparez chaque arrêt par un point-virgule ( ; )
+                    </p>
+                </div>
+
+                <!-- Itinéraire Retour -->
+                <div class="space-y-2">
+                    <label
+                        class="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400 ml-2">
+                        <i class="fas fa-arrow-left text-purple-500"></i>
+                        Itinéraire Retour
+                        <span
+                            class="px-2 py-1 bg-purple-100 text-purple-600 text-[9px] rounded-lg font-black ml-2">AUTO</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute top-5 left-5">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white shadow-lg">
+                                <i class="fas fa-undo text-sm"></i>
+                            </div>
+                        </div>
+                        <textarea id="bus-route-back" placeholder="Laissez vide pour génération automatique"
+                            class="w-full bg-purple-50/30 border-2 border-purple-200/50 pl-20 pr-6 py-5 rounded-2xl focus:border-purple-400 focus:bg-white outline-none font-bold transition-all h-36 resize-none shadow-sm hover:shadow-md"></textarea>
+                    </div>
+                    <p class="text-xs text-purple-500 ml-2 flex items-center gap-2 font-bold">
+                        <i class="fas fa-sparkles"></i>
+                        Sera inversé automatiquement
+                    </p>
+                </div>
+
+                <!-- Bouton d'enregistrement -->
+                <div class="pt-6">
+                    <button onclick="addNewBus()"
+                        class="group relative w-full bg-gradient-to-r from-green-600 via-green-700 to-green-600 text-white font-black py-6 rounded-2xl shadow-2xl shadow-green-200 hover:shadow-green-300 transition-all overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-green-400 to-green-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div class="relative flex items-center justify-center gap-3">
+                            <i class="fas fa-save text-xl"></i>
+                            <span class="text-lg">Enregistrer la ligne</span>
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigation Bar - Restructurée -->
+    <nav
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-sm h-20 bg-white/80 backdrop-blur-[15px] border-t border-black/5 rounded-[2.5rem] z-50 px-6 flex items-center justify-between shadow-xl">
+
+        <!-- Section Gauche : Trajet -->
+        <button onclick="switchTab('search')" id="nav-search"
+            class="nav-item active-nav-item flex flex-col items-center gap-1 relative transition-all text-red-500">
+            <i class="fas fa-search text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-tighter">Trajet</span>
+            <!-- Indicateur actif -->
+            <div id="ind-search" class="absolute -bottom-1 w-4 h-[2px] bg-red-500 rounded-full"></div>
+        </button>
+
+        <!-- Bouton Carte - Centré et décalé en haut -->
+        <div class="absolute left-1/2 -translate-x-1/2 -top-4">
+            <button onclick="handleMapClick()"
+                class="w-14 h-14 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg shadow-red-200 active:scale-90 transition-transform">
+                <i class="fas fa-map-marked-alt text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Section Droite : Lignes -->
+        <button onclick="switchTab('lines')" id="nav-lines"
+            class="nav-item text-slate-300 hover:text-slate-600 flex flex-col items-center gap-1 transition-all relative">
+            <i class="fas fa-bus text-lg"></i>
+            <span class="text-[9px] font-bold uppercase tracking-tighter">Lignes</span>
+            <div id="ind-lines" class="absolute -bottom-1 w-4 h-[2px] bg-red-500 rounded-full hidden"></div>
+        </button>
+
+    </nav>
+
+    <!-- Modal Info -->
+    <div id="infoModal" class="modal-container">
+
+        <div class="content-wrapper premium-glass pop-in p-6 md:p-10 space-y-10 relative">
+
+            <!-- Close button PC -->
+            <button onclick="closeInfoModal()"
+                class="hidden md:block absolute top-8 right-8 text-slate-400 hover:text-red-500 transition-colors">
+                <i class="fas fa-times-circle text-2xl"></i>
+            </button>
+
+            <!-- Close button Mobile -->
+            <button onclick="closeInfoModal()"
+                class="md:hidden absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-slate-600 hover:text-red-500 transition-colors shadow-lg">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <!-- Header Réel -->
+            <header class="text-center space-y-3">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[10px] font-black uppercase tracking-widest text-emerald-600 mb-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Base de données à jour
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">
+                    Bus<span class="text-red-500">Naka</span>
+                </h1>
+                <p class="text-base text-slate-500 font-medium px-4">Le premier guide numérique intelligent pour le
+                    réseau de transport d'Antananarivo.</p>
+            </header>
+
+            <!-- Section 1: Comment ça marche (Réel) -->
+            <div class="space-y-5">
+                <h3 class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400 flex items-center gap-2">
+                    <i class="fas fa-info-circle text-red-500"></i> Guide d'utilisation
+                </h3>
+
+                <div class="grid gap-4">
+                    <div class="info-card p-5 rounded-2xl bg-white/60">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-3">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xs">1</span>
+                            Recherche par coopérative
+                        </h4>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Tapez le numéro de ligne (ex: 133, 114,
+                            194) ou votre destination finale. L'application identifie les coopératives desservant la
+                            zone.</p>
+                    </div>
+
+                    <div class="info-card p-5 rounded-2xl bg-white/60">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-3">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs">2</span>
+                            Repérage Visuel
+                        </h4>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Chaque ligne est associée à un code
+                            couleur spécifique (ex: blanc-rouge-bleu). Vérifiez les bandes de peinture sur le bus avant
+                            de monter.</p>
+                    </div>
+
+                    <div class="info-card p-5 rounded-2xl bg-white/60">
+                        <h4 class="font-bold text-slate-900 flex items-center gap-3">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">3</span>
+                            Tarification Unifiée
+                        </h4>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Le tarif standard est de <strong>700
+                                Ar</strong> pour la plupart des lignes urbaines. Préparez de la monnaie pour faciliter
+                            le travail du receveur.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Conseils de Voyage -->
+            <div class="space-y-4">
+                <h3 class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-500"></i> Conseils Pratiques
+                </h3>
+                <div class="premium-glass p-5 rounded-3xl bg-amber-50/30 border-amber-100">
+                    <ul class="space-y-3">
+                        <li class="flex gap-3 items-start">
+                            <i class="fas fa-clock text-amber-600 mt-1 text-xs"></i>
+                            <p class="text-[11px] text-slate-600"><strong>Heures de pointe :</strong> Évitez les
+                                déplacements entre 07h00-09h00 et 16h30-19h00 si possible.</p>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fas fa-shield-alt text-amber-600 mt-1 text-xs"></i>
+                            <p class="text-[11px] text-slate-600"><strong>Sécurité :</strong> Gardez vos sacs devant
+                                vous et évitez d'utiliser votre smartphone près des fenêtres ouvertes.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 3: L'Équipe -->
+            <div class="space-y-5">
+                <h3 class="text-[11px] font-black uppercase tracking-[0.25em] text-slate-400">Propulsé par</h3>
+                <div class="p-6 rounded-[2.5rem] bg-slate-900 text-white shadow-xl relative overflow-hidden group">
+                    <div
+                        class="absolute -right-6 -top-6 w-32 h-32 bg-red-600/10 rounded-full blur-3xl group-hover:bg-red-600/20 transition-all">
+                    </div>
+
+                    <div class="flex items-center gap-5">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                            <!-- Placeholder pour avatar réel -->
+                            <i class="fas fa-code text-red-500 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold">Studio BusNaka Mada</h4>
+                            <p class="text-xs text-slate-400 font-medium">Développement Web & Data Transit</p>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 mt-5 leading-relaxed border-l-2 border-red-500 pl-4">
+                        Notre équipe travaille à la numérisation complète des 120+ lignes de la capitale pour offrir aux
+                        citoyens un service digne d'une Smart City.
+                    </p>
+
+                    <div class="flex gap-4 mt-6">
+                        <button
+                            class="flex-1 py-3 rounded-xl bg-white text-slate-900 text-[10px] font-black uppercase tracking-widest hover:bg-slate-200 transition-colors">
+                            Contactez-nous
+                        </button>
+                        <div class="flex gap-2">
+                            <a href="#"
+                                class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-red-500 transition-all"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-red-500 transition-all"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer / Disclaimer -->
+            <footer class="text-center pt-4 pb-2 border-t border-slate-200">
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">&copy; 2024 BusNaka Elite •
+                    Fait avec &hearts; à Tananarive</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Easter Egg Modal -->
+    <div id="easter-egg-modal" onclick="closeEasterEgg()">
+        <div class="scanline"></div>
+        <div class="background-data" id="bg-data"></div>
+
+        <div class="reveal-container">
+            <p class="signature-text italic">Engineering & Design</p>
+            <div class="name-glitch">
+                <span class="tracking-tight">NARINDRA <span class="text-red-500">RANJALAHY</span></span>
+            </div>
+            <p class="coordinates">LAT: -18.8792 / LONG: 47.5079 (TNR)</p>
+            <p class="text-[8px] text-slate-600 font-bold uppercase tracking-[0.5em] mt-12 opacity-50">Pulse 2.0.4 Built
+                for Antananarivo</p>
+        </div>
+    </div>
+
+    <!-- Easter Egg Modal -->
+    <div id="easter-egg-modal" onclick="closeEasterEgg()">
+        <div class="scanline"></div>
+        <div class="background-data" id="bg-data"></div>
+
+        <div class="reveal-container">
+            <p class="signature-text italic">Engineering & Design</p>
+            <div class="name-glitch">
+                <span class="tracking-tight">NARINDRA <span class="text-red-500">RANJALAHY</span></span>
+            </div>
+            <p class="coordinates">LAT: -18.8792 / LONG: 47.5079 (TNR)</p>
+            <p class="text-[8px] text-slate-600 font-bold uppercase tracking-[0.5em] mt-12 opacity-50">Pulse 2.0.4 Built
+                for Antananarivo</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <!-- Détails Drawer (Pop-up bas) -->
+    <div id="overlay" class="overlay fixed inset-0" onclick="closeDetails()"></div>
+
+    <div id="busDrawer"
+        class="drawer fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white rounded-t-[3rem] shadow-2xl overflow-hidden max-h-[85vh] flex flex-col transition-transform duration-500">
+        <!-- Handlebar pour fermer -->
+        <div class="w-full flex justify-center pt-4 pb-2 cursor-pointer flex-shrink-0" onclick="closeDetails()">
+            <div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+        </div>
+
+        <div class="px-6 py-6 space-y-5 overflow-y-auto pb-24">
+
+            <!-- Bus Visual Header -->
+            <div class="flex justify-between items-start">
+                <div>
+                    <h2 class="text-4xl font-black text-slate-900 flex items-center gap-3">
+                        <span id="detail-num">133</span>
+                    </h2>
+                    <p id="detail-route" class="text-lg font-bold text-slate-500 mt-1">Itaosy - Analakely</p>
+                </div>
+                <div class="text-right">
+                    <div class="px-4 py-2 bg-emerald-50 rounded-2xl">
+                        <span class="block text-[10px] font-black text-emerald-600 uppercase">Tarif Unique</span>
+                        <span class="text-xl font-black text-emerald-700">700 Ar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Identification -->
+            <div class="space-y-3">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-400">Identification Visuelle</h3>
+                <div class="flex items-center gap-4 p-4 rounded-3xl bg-slate-50 border border-slate-100">
+                    <svg width="100" height="60" viewBox="0 0 100 60" class="drop-shadow-md">
+                        <rect id="svg-top" x="5" y="5" width="90" height="15" rx="5" fill="#FFF" />
+                        <rect id="svg-mid" x="5" y="20" width="90" height="10" fill="#EF4444" />
+                        <rect id="svg-bot" x="5" y="30" width="90" height="20" rx="5" fill="#0F172A" />
+                        <circle cx="25" cy="52" r="4" fill="#000" />
+                        <circle cx="75" cy="52" r="4" fill="#000" />
+                    </svg>
+                    <div class="flex-1 text-xs font-medium text-slate-500 leading-relaxed">
+                        Recherchez cette combinaison de couleurs sur les flancs du véhicule.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Details -->
+            <div class="space-y-4">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-400">Itinéraire</h3>
+                <div id="itinerary-timeline" class="relative pl-6 space-y-4">
+                    <!-- Javascript injected content -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-3 pt-4">
+                <button
+                    class="flex-1 py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm shadow-xl active:scale-95 transition-all">
+                    Voir sur la carte
+                </button>
+                <button class="w-14 h-14 bg-slate-100 text-slate-600 rounded-2xl flex items-center justify-center">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/srcipts.js"></script>
+</body>
+
+</html>
