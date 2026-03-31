@@ -10,12 +10,7 @@ app = Flask(__name__, static_folder='frontend')
 # Initialiser la base de données
 database.create_tables()
 
-# Migrer les données si nécessaire (pour Fly.io)
-try:
-    import migrate_data
-    migrate_data.migrate_data()
-except ImportError:
-    print("ℹ️  Script de migration non trouvé, continuation...")
+# Note: L'initialisation Fly.io est maintenant gérée par setup_flyio.py
 
 # Configurer les routes API
 setup_routes(app)

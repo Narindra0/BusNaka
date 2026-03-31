@@ -7,3 +7,7 @@ logs/
 backup_avant_refacto/
 *.log
 .DS_Store
+
+# Fichiers de déploiement Fly.io
+fly.toml
+DEPLOY_*.md

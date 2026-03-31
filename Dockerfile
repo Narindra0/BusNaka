@@ -13,14 +13,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copier le code source
 COPY . .
 
-# Créer le dossier pour la base de données persistante
-RUN mkdir -p /data
+# Script d'initialisation automatique
+RUN chmod +x setup_flyio.py
 
-# Changer les permissions pour le dossier data
-RUN chmod 777 /data
+# Créer le dossier pour la base de données persistante
+RUN mkdir -p /data && chmod 777 /data
 
 # Exposer le port
 EXPOSE 8080
 
-# Commande pour démarrer l'application
-CMD ["python", "server.py"]
+# Commande pour démarrer l'application (avec setup automatique)
+CMD ["sh", "-c", "python setup_flyio.py && python server.py"]
