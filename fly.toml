@@ -1,18 +1,23 @@
-app = "busnaka"
-primary_region = "fra"
+# fly.toml app configuration file generated for busnaka on 2026-03-31T10:38:15Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'busnaka'
+primary_region = 'fra'
 
 [build]
-  builder = "heroku/buildpacks:python"
-
-[env]
-  PORT = "8080"
-  PYTHONPATH = "/app"
 
 [http_service]
   internal_port = 8080
-  protocol = "tcp"
   force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
-[[mounts]]
-  source = "busnaka_data"
-  destination = "/data"
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256
