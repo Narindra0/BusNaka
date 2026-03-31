@@ -9,7 +9,13 @@ import os
 
 # Configuration
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATABASE_PATH = os.path.join(BASE_DIR, 'data', 'enriched_bus.db')
+
+# Pour Fly.io, utiliser le volume persistant
+if os.path.exists('/data'):
+    DATABASE_PATH = '/data/enriched_bus.db'
+else:
+    # En local, utiliser le dossier data
+    DATABASE_PATH = os.path.join(BASE_DIR, 'data', 'enriched_bus.db')
 
 @contextmanager
 def get_db_connection():

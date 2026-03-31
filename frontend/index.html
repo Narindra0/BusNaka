@@ -8,7 +8,7 @@
     <title>BusNaka - Votre guide Taxi-be intelligent</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;600;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -26,7 +26,7 @@
             <button onclick="openInfoModal()"
                 class="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm border border-white/40 rounded-2xl hover:bg-white transition-all shadow-sm">
                 <i class="fas fa-info-circle text-slate-600"></i>
-                <span class="text-sm font-bold text-slate-700">Info</span>
+                <span class="text-sm font-bold text-slate-600">Info</span>
             </button>
         </div>
     </header>
@@ -57,7 +57,7 @@
                                     <i class="fas fa-location-arrow text-xs"></i>
                                 </div>
                                 <input type="text" id="start-point" placeholder="Exemple: Itaosy"
-                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-700 placeholder:text-slate-300">
+                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-600 placeholder:text-slate-300">
                             </div>
                             <div id="start-suggestions" class="autocomplete-list"></div>
                         </div>
@@ -81,7 +81,7 @@
                                     <i class="fas fa-flag text-xs"></i>
                                 </div>
                                 <input type="text" id="end-point" placeholder="Exemple: Analakely"
-                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-700 placeholder:text-slate-300">
+                                    class="bg-transparent w-full focus:outline-none font-bold px-4 text-slate-600 placeholder:text-slate-300">
                             </div>
                             <div id="end-suggestions" class="autocomplete-list"></div>
                         </div>
@@ -146,7 +146,7 @@
                         <div class="w-8 h-8 bg-blue-500 rounded-xl flex items-center justify-center">
                             <i class="fas fa-magic text-white text-sm"></i>
                         </div>
-                        <p class="text-sm font-bold text-blue-700">Génération automatique du retour si non renseigné</p>
+                        <p class="text-sm font-bold text-blue-600">Génération automatique du retour si non renseigné</p>
                     </div>
                 </div>
             </header>
@@ -327,7 +327,7 @@
                 <!-- Bouton d'enregistrement -->
                 <div class="pt-6">
                     <button onclick="addNewBus()"
-                        class="group relative w-full bg-gradient-to-r from-green-600 via-green-700 to-green-600 text-white font-black py-6 rounded-2xl shadow-2xl shadow-green-200 hover:shadow-green-300 transition-all overflow-hidden">
+                        class="group relative w-full bg-gradient-to-r from-green-600 via-green-600 to-green-600 text-white font-black py-6 rounded-2xl shadow-2xl shadow-green-200 hover:shadow-green-300 transition-all overflow-hidden">
                         <div
                             class="absolute inset-0 bg-gradient-to-r from-green-400 to-green-500 opacity-0 group-hover:opacity-100 transition-opacity">
                         </div>
@@ -440,7 +440,7 @@
                                 class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">3</span>
                             Tarification Unifiée
                         </h4>
-                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Le tarif standard est de <strong>700
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">Le tarif standard est de <strong>600
                                 Ar</strong> pour la plupart des lignes urbaines. Préparez de la monnaie pour faciliter
                             le travail du receveur.</p>
                     </div>
@@ -575,7 +575,7 @@
                 <div class="text-right">
                     <div class="px-4 py-2 bg-emerald-50 rounded-2xl">
                         <span class="block text-[10px] font-black text-emerald-600 uppercase">Tarif Unique</span>
-                        <span class="text-xl font-black text-emerald-700">700 Ar</span>
+                        <span class="text-xl font-black text-emerald-600">600 Ar</span>
                     </div>
                 </div>
             </div>

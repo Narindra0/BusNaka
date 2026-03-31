@@ -1,0 +1,18 @@
+app = "busnaka"
+primary_region = "fra"
+
+[build]
+  builder = "heroku/buildpacks:python"
+
+[env]
+  PORT = "8080"
+  PYTHONPATH = "/app"
+
+[http_service]
+  internal_port = 8080
+  protocol = "tcp"
+  force_https = true
+
+[[mounts]]
+  source = "busnaka_data"
+  destination = "/data"

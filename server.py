@@ -10,6 +10,13 @@ app = Flask(__name__, static_folder='frontend')
 # Initialiser la base de données
 database.create_tables()
 
+# Migrer les données si nécessaire (pour Fly.io)
+try:
+    import migrate_data
+    migrate_data.migrate_data()
+except ImportError:
+    print("ℹ️  Script de migration non trouvé, continuation...")
+
 # Configurer les routes API
 setup_routes(app)
 
@@ -31,9 +38,12 @@ if __name__ == '__main__':
     log = logging.getLogger('werkzeug')
     log.setLevel(logging.ERROR)
     
-    # N'afficher le message qu'une seule fois (si reloader actif)
-    if os.environ.get('WERKZEUG_RUN_MAIN') == 'true' or not app.debug:
-        print("🚀 Serveur démarré sur http://localhost:5000")
+    # Configuration pour Fly.io
+    port = int(os.environ.get('PORT', 8080))
+    host = os.environ.get('HOST', '0.0.0.0')
     
-    # Note: debug=True affichera toujours quelques infos de démarrage du debugger
-    app.run(debug=True, port=5000)
+    # Message de démarrage
+    print(f"🚀 Serveur démarré sur {host}:{port}")
+    
+    # Démarrer l'application
+    app.run(host=host, port=port, debug=False)
